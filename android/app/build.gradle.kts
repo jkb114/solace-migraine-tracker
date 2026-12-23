@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -11,14 +13,14 @@ android {
         applicationId = "uk.solace.tracker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 333
-        versionName = "0.1"
+        versionCode = 334
+        versionName = "0.1.2"
     }
 
     signingConfigs {
         create("release") {
             val propsFile = rootProject.file("keystore.properties")
-            val props = java.util.Properties().apply {
+            val props = Properties().apply {
                 if (propsFile.exists()) propsFile.inputStream().use { load(it) }
             }
             val storePath = props.getProperty("storeFile")

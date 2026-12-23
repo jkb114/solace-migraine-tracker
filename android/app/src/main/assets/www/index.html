@@ -5181,30 +5181,35 @@
             </div>
           `;
           row.querySelector('[data-act="dec"]').onclick = () => {
-            e.neuro[nf.key] = Math.max(0, count - 1);
-            e.checkedIn = true;
+            const live = getEntry(selectedDate, true);
+            const cur = Number(live.neuro[nf.key] || 0);
+            live.neuro[nf.key] = Math.max(0, cur - 1);
+            live.checkedIn = true;
             saveState();
-            renderIncidentsSheetContent(highlightKey);
             renderTodayScreen();
+            renderIncidentsSheetContent(highlightKey);
           };
           row.querySelector('[data-act="inc"]').onclick = () => {
-            e.neuro[nf.key] = count + 1;
-            e.checkedIn = true;
+            const live = getEntry(selectedDate, true);
+            const cur = Number(live.neuro[nf.key] || 0);
+            live.neuro[nf.key] = cur + 1;
+            live.checkedIn = true;
             saveState();
             triggerGentleHaptic();
-            showToast(`${nf.short} logged (${e.neuro[nf.key]} today)`, 'rose');
-            renderIncidentsSheetContent(highlightKey);
+            showToast(`${nf.short} logged (${live.neuro[nf.key]} today)`, 'rose');
             renderTodayScreen();
+            renderIncidentsSheetContent(highlightKey);
           };
           cWrap.appendChild(row);
         });
 
         renderPillGroup('sheet-incidents-custom-pills', state.customSymptomLibrary, e.customSymptoms, 'active-lav', (val) => {
-          toggleArrayItem(e.customSymptoms, val);
-          e.checkedIn = true;
+          const live = getEntry(selectedDate, true);
+          toggleArrayItem(live.customSymptoms, val);
+          live.checkedIn = true;
           saveState();
-          renderIncidentsSheetContent(highlightKey);
           renderTodayScreen();
+          renderIncidentsSheetContent(highlightKey);
         }, true);
 
         const logList = document.getElementById('sheet-incident-log-list');
@@ -5220,10 +5225,11 @@
             <button type="button" class="muted">✕</button>
           `;
           r.querySelector('button').onclick = () => {
-            e.incidentLog = e.incidentLog.filter((x) => x.id !== item.id);
+            const live = getEntry(selectedDate, true);
+            live.incidentLog = (live.incidentLog || []).filter((x) => x.id !== item.id);
             saveState();
-            renderIncidentsSheetContent(highlightKey);
             renderTodayScreen();
+            renderIncidentsSheetContent(highlightKey);
           };
           logList.appendChild(r);
         });
@@ -5307,7 +5313,8 @@
             <button type="button" class="muted" aria-label="Remove nap">✕</button>
           `;
           row.querySelector('button').onclick = () => {
-            e.naps = e.naps.filter((x) => x.id !== n.id);
+            const live = getEntry(selectedDate, true);
+            live.naps = (live.naps || []).filter((x) => x.id !== n.id);
             saveState();
             openNapSheet();
             renderTodayScreen();
