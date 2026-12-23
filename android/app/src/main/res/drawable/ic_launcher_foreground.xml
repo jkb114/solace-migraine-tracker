@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Serene Eucalyptus Crescent Moon -->
+    <path
+        android:fillColor="#78C7B2"
+        android:pathData="M67.5,58.5 A19.5,19.5 0 1,1 46.5,37.5 A15,15 0 0,0 67.5,58.5 Z" />
+    <!-- Warm Chamomile Star -->
+    <path
+        android:fillColor="#E3AC7B"
+        android:pathData="M63,40.5 A3,3 0 1,1 62.99,40.5 Z" />
+</vector>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Solace Migraine &amp; Neurological Tracker</title>
+  <style>
+    :root {
+      --bg: #0D1216;
+      --card: #141B21;
+      --border: #26323D;
+      --text: #E7E4DD;
+      --muted: #A3B0BC;
+      --accent: #78C7B2;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 { margin-top: 0; font-size: 1.65rem; color: var(--text); }
+    h2 { margin-top: 1.6rem; font-size: 1.15rem; color: var(--accent); }
+    p, li { color: var(--muted); font-size: 0.96rem; }
+    strong { color: var(--text); }
+    code {
+      background: #0F151A;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: var(--text);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(120, 199, 178, 0.14);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Zero-Cloud · On-Device Only</span>
+    <h1>Privacy Policy — Solace</h1>
+    <p><strong>Effective Date:</strong> 22 December 2026 &middot; <strong>Package:</strong> <code>uk.solace.tracker</code></p>
+
+    <h2>1. Zero-Cloud Commitment</h2>
+    <p>Solace is a 100% on-device personal health diary for tracking migraines, sleep, neurological symptoms, medications, and work absences. Solace requires no account, operates no backend servers, and contains zero ads, zero analytics, and zero third-party trackers.</p>
+
+    <h2>2. Data Stored Locally on Your Device</h2>
+    <ul>
+      <li><strong>Health &amp; Diary Logs:</strong> Migraine episodes, pain intensity, locations, symptoms, triggers, acute &amp; preventative medications, MIDAS/HIT-6 scores, neurological incident counts, optional cycle tags, and work impact notes.</li>
+      <li><strong>Optional Profile Details:</strong> Optional first name and GP/Neurologist name used only to personalise greetings and exported reports.</li>
+      <li><strong>Backups:</strong> All data stays in private on-device storage unless you export a backup (<code>.solace</code> AES-256-GCM encrypted or <code>.json</code>) or choose a local backup folder via Android Storage Access Framework.</li>
+    </ul>
+
+    <h2>3. Google Health Connect (Sleep Data)</h2>
+    <p>If you grant permission, Solace requests read-only access to <code>android.permission.health.READ_SLEEP</code> solely to import your smartwatch sleep times, sleep stages, and night wakings into your local diary.</p>
+    <ul>
+      <li>Health Connect data is never transmitted off your device, never sold, and never used for advertising.</li>
+      <li>You can revoke permission anytime in <strong>Android Settings &rarr; Health Connect</strong>.</li>
+    </ul>
+
+    <h2>4. Optional Barometric Pressure Check</h2>
+    <p>When you check barometric pressure or set a location, Solace queries the public Open-Meteo API using only your chosen city/postcode or coarse coordinates (rounded to 2 decimal places). No personal identifiers or health logs are ever sent.</p>
+
+    <h2>5. Security &amp; Deletion</h2>
+    <p>You can enable Biometric / Device PIN Lock in <strong>Settings &rarr; Privacy &amp; App Lock</strong>. You can erase all local logs anytime via <strong>Settings &rarr; Vault Maintenance &rarr; Reset All Logs</strong> or by uninstalling the app.</p>
+
+    <h2>6. Medical Disclaimer</h2>
+    <p>Solace is a personal symptom diary for informational use only. It is <strong>not a medical device</strong> and does not diagnose, treat, or replace professional care from your GP, neurologist, or NHS 111 / 999.</p>
+  </main>
+</body>
+</html>

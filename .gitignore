@@ -1,0 +1,17 @@
+# Gradle & Android build artifacts
+.gradle/
+**/build/
+android/local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Signing keystores (keep private outside git)
+*.jks
+*.keystore
+keystore.properties
+android/keystore/
+
+# Compiled APKs (attach to GitHub Releases instead of committing binaries)
+*.apk
+*.aab
