@@ -13,8 +13,8 @@ android {
         applicationId = "uk.solace.tracker"
         minSdk = 26
         targetSdk = 36
-        versionCode = 335
-        versionName = "0.2.0"
+        versionCode = 336
+        versionName = "0.2.1"
     }
 
     signingConfigs {
