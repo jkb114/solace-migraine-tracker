@@ -17,6 +17,7 @@ import android.provider.DocumentsContract
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -126,7 +127,6 @@ class MainActivity : AppCompatActivity() {
             settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
-                databaseEnabled = true
                 allowFileAccess = false
                 allowContentAccess = true
                 mediaPlaybackRequiresUserGesture = false
@@ -210,6 +210,7 @@ class MainActivity : AppCompatActivity() {
             WindowInsetsCompat.CONSUMED
         }
         setContentView(rootContainer)
+        syncFlagSecure(isAppLockEnabled())
 
         if (isAppLockEnabled() && canUseBiometrics()) {
             lockOverlay.visibility = View.VISIBLE
@@ -280,6 +281,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun isAppLockEnabled(): Boolean {
         return securityPrefs.getBoolean("biometric_lock_enabled", false)
+    }
+
+    private fun syncFlagSecure(enabled: Boolean) {
+        runOnUiThread {
+            if (enabled) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
     }
 
     private fun canUseBiometrics(): Boolean {
@@ -585,6 +593,7 @@ class MainActivity : AppCompatActivity() {
         fun setAppLockEnabled(enabled: Boolean): Boolean {
             securityPrefs.edit().putBoolean("biometric_lock_enabled", enabled).apply()
             if (enabled) isUnlocked = true
+            syncFlagSecure(enabled)
             return true
         }
 

@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com; object-src 'none'; base-uri 'none';" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0D1216" />
   <meta name="description" content="Solace — Photosensitivity-safe daily migraine, smartwatch sleep, work absence, and neurological symptom tracker." />
@@ -1702,7 +1703,7 @@
           </div>
         </div>
 
-          <div id="guided-step-footer" class="hidden grid-3" style="gap: 8px; position: sticky; bottom: 68px; z-index: 25; background-color: var(--bg-canvas); padding: 10px 0 6px; border-top: 1px solid var(--border-subtle);">
+          <div id="guided-step-footer" class="hidden grid-3" style="gap: 8px; position: sticky; bottom: 78px; z-index: 25; background-color: var(--bg-canvas); padding: 10px 0 6px; border-top: 1px solid var(--border-subtle);">
             <button id="btn-guided-prev" type="button" class="btn-secondary" style="padding: 12px;">← Back</button>
             <button id="btn-guided-skip" type="button" class="pill" style="min-height: 44px;">Skip</button>
             <button id="btn-guided-next" type="button" class="btn-primary" style="padding: 12px;">Next →</button>
@@ -2888,7 +2889,7 @@
       ------------------------------------------------------------------- */
       const STORAGE_KEY = 'solace_clinical_vault_v3';
       const LEGACY_STORAGE_KEY = 'solace_emily_uk_clinical_v2';
-      const APP_VERSION = '0.2.0';
+      const APP_VERSION = '0.2.2';
       const SCHEMA_VERSION = 3;
       const TRANSFER_PREFIX = 'SOLACE_BACKUP:';
 
@@ -3561,6 +3562,29 @@
         return merged;
       }
 
+      function pickKnownSettings(rawSettings) {
+        const defaults = defaultSettings();
+        const out = Object.assign({}, defaults);
+        if (!rawSettings || typeof rawSettings !== 'object') return out;
+        Object.keys(defaults).forEach((k) => {
+          if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+          if (Object.prototype.hasOwnProperty.call(rawSettings, k)) {
+            out[k] = rawSettings[k];
+          }
+        });
+        if (!out.location || typeof out.location !== 'object') {
+          out.location = defaults.location;
+        } else {
+          out.location = {
+            mode: typeof out.location.mode === 'string' ? out.location.mode : defaults.location.mode,
+            lat: Number.isFinite(Number(out.location.lat)) ? Number(out.location.lat) : defaults.location.lat,
+            lon: Number.isFinite(Number(out.location.lon)) ? Number(out.location.lon) : defaults.location.lon,
+            label: typeof out.location.label === 'string' ? out.location.label : defaults.location.label,
+          };
+        }
+        return out;
+      }
+
       function normalizeVaultState(raw) {
         const normalizedEntries = {};
         if (raw && raw.entries && typeof raw.entries === 'object') {
@@ -3571,10 +3595,7 @@
           });
         }
         const entryCount = Object.keys(normalizedEntries).length;
-        const mergedSettings = Object.assign({}, defaultSettings(), raw?.settings || {});
-        if (!mergedSettings.location || typeof mergedSettings.location !== 'object') {
-          mergedSettings.location = defaultSettings().location;
-        }
+        const mergedSettings = pickKnownSettings(raw?.settings);
         return {
           schemaVersion: SCHEMA_VERSION,
           appVersion: APP_VERSION,
@@ -3614,6 +3635,7 @@
           [...(a || []), ...(b || [])].forEach((p) => { if (p && p.name) map.set(p.name.toLowerCase(), p); });
           return Array.from(map.values());
         };
+        const mergedSettingsObj = pickKnownSettings(Object.assign({}, pickKnownSettings(current.settings), pickKnownSettings(incoming.settings)));
         return {
           schemaVersion: SCHEMA_VERSION,
           appVersion: APP_VERSION,
@@ -3630,7 +3652,7 @@
           customSleepEaseLibrary: mergeUnique(current.customSleepEaseLibrary, incoming.customSleepEaseLibrary),
           customMigraineSymptomLibrary: mergeUnique(current.customMigraineSymptomLibrary, incoming.customMigraineSymptomLibrary),
           doctorNotes: (incoming.doctorNotes || '').trim() || (current.isSampleData ? '' : current.doctorNotes) || '',
-          settings: Object.assign({}, defaultSettings(), current.settings, incoming.settings),
+          settings: mergedSettingsObj,
         };
       }
 
@@ -3799,6 +3821,8 @@
       let searchPeriod = '30';
       let searchFilter = 'all';
       let searchQuery = '';
+      let searchRenderLimit = 60;
+      let searchDebounceTimer = null;
       let calYear = fromKey(TODAY_KEY).getFullYear();
       let calMonth = fromKey(TODAY_KEY).getMonth(); // 0-11
 
@@ -3818,6 +3842,7 @@
       let modalConfirmFn = null;
       let toastTimer = null;
       let autoBackupTimer = null;
+      let saveDebounceTimer = null;
 
       function buildEmptyState() {
         return normalizeVaultState({
@@ -3853,8 +3878,9 @@
             return fresh;
           }
           const loaded = normalizeVaultState(JSON.parse(raw));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(loaded));
-          NativeBridge.saveMirror(JSON.stringify(loaded));
+          const out = JSON.stringify(loaded);
+          localStorage.setItem(STORAGE_KEY, out);
+          NativeBridge.saveMirror(out);
           return loaded;
         } catch (err) {
           return buildEmptyState();
@@ -3862,6 +3888,8 @@
       }
 
       function saveState() {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = null;
         try {
           state.schemaVersion = SCHEMA_VERSION;
           state.appVersion = APP_VERSION;
@@ -3877,6 +3905,11 @@
         } catch (err) {
           showToast('Local storage full — export backup', 'rose');
         }
+      }
+
+      function saveStateDebounced() {
+        clearTimeout(saveDebounceTimer);
+        saveDebounceTimer = setTimeout(saveState, 350);
       }
 
       function getEntry(dateKey, createIfMissing = true) {
@@ -4263,7 +4296,7 @@
         }
         if (tab === 'export') renderExport();
         if (tab === 'settings') renderSettings();
-        window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? 'auto' : 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
       function openCheckinView(sectionKey = null) {
@@ -5631,6 +5664,7 @@
 
         renderPillGroup('search-period-pills', SEARCH_PERIODS, searchPeriod, 'active-teal', (val) => {
           searchPeriod = val;
+          searchRenderLimit = 60;
           if (val === 'custom') {
             const f = document.getElementById('input-search-from');
             const t = document.getElementById('input-search-to');
@@ -5701,6 +5735,7 @@
           `;
           btn.onclick = () => {
             searchFilter = searchFilter === t.filter ? 'all' : t.filter;
+            searchRenderLimit = 60;
             renderSearch();
           };
           tGrid.appendChild(btn);
@@ -5708,6 +5743,7 @@
 
         renderPillGroup('search-filter-chips', SEARCH_FILTERS, searchFilter, 'active-teal', (val) => {
           searchFilter = val;
+          searchRenderLimit = 60;
           renderSearch();
         }, false);
 
@@ -5738,7 +5774,8 @@
           return;
         }
 
-        filtered.forEach((e) => {
+        const visible = filtered.slice(0, searchRenderLimit);
+        visible.forEach((e) => {
           const card = document.createElement('button');
           card.type = 'button';
           card.className = 'search-result-card';
@@ -5789,6 +5826,19 @@
           };
           rList.appendChild(card);
         });
+
+        if (filtered.length > visible.length) {
+          const moreBtn = document.createElement('button');
+          moreBtn.id = 'btn-search-load-more';
+          moreBtn.type = 'button';
+          moreBtn.className = 'btn-secondary';
+          moreBtn.textContent = `Show More (${filtered.length - visible.length} remaining)`;
+          moreBtn.onclick = () => {
+            searchRenderLimit += 60;
+            renderSearch();
+          };
+          rList.appendChild(moreBtn);
+        }
       }
 
       /* -------------------------------------------------------------------
@@ -5987,6 +6037,7 @@
           box.onclick = () => {
             searchPeriod = trendsPeriod;
             searchFilter = n.key;
+            searchRenderLimit = 60;
             switchTab('search');
           };
           nGrid.appendChild(box);
@@ -6396,7 +6447,11 @@
           'Nosebleeds (Epistaxis)', 'Extra Symptoms', 'Incident Notes',
           'Work Status', 'Work Migraine-Related', 'Work Absence Reasons', 'Work Note'
         ];
-        const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+        const esc = (v) => {
+          let s = String(v ?? '');
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return `"${s.replace(/"/g, '""')}"`;
+        };
         const rows = [headers.join(',')];
         list.forEach((e) => {
           const napTotal = (e.naps || []).reduce((a, n) => a + Number(n.mins || 0), 0);
@@ -6625,12 +6680,16 @@
 
       async function createVaultBackupFile(passphrase) {
         const envelopeStr = JSON.stringify(buildExportEnvelope(), null, 2);
-        if (!passphrase || !window.crypto?.subtle) {
+        if (!passphrase) {
           await shareOrDownloadFile(envelopeStr, `solace-vault-${TODAY_KEY}.json`, 'application/json');
           state.settings.lastBackup = formatUKDate(TODAY_KEY);
           saveState();
           renderSettings();
           showToast('Portable JSON backup exported', 'teal');
+          return;
+        }
+        if (!window.crypto?.subtle) {
+          showToast('Encryption unavailable in this browser — backup cancelled', 'rose');
           return;
         }
         try {
@@ -6666,8 +6725,8 @@
           renderSettings();
           showToast('Encrypted vault exported', 'teal');
         } catch (_) {
-          await shareOrDownloadFile(envelopeStr, `solace-vault-${TODAY_KEY}.json`, 'application/json');
-          showToast('Saved portable JSON backup', 'amber');
+          showToast('Encryption failed — backup not exported', 'rose');
+          return;
         }
       }
 
@@ -7157,7 +7216,7 @@
           const e = getEntry(selectedDate, true);
           e.checkedIn = true;
           e.sleepNote = ev.target.value;
-          saveState();
+          saveStateDebounced();
         };
         document.getElementById('j-btn-open-nap').onclick = openNapSheet;
 
@@ -7195,7 +7254,7 @@
           const e = getEntry(selectedDate, true);
           e.checkedIn = true;
           e.migraineNote = ev.target.value;
-          saveState();
+          saveStateDebounced();
         };
         document.getElementById('j-slider-tension').oninput = (ev) => {
           const e = getEntry(selectedDate, true);
@@ -7211,7 +7270,7 @@
           const e = getEntry(selectedDate, true);
           e.checkedIn = true;
           e.tensionNote = ev.target.value;
-          saveState();
+          saveStateDebounced();
         };
 
         // Section 3, 4 & 5
@@ -7237,7 +7296,7 @@
           const e = getEntry(selectedDate, true);
           e.checkedIn = true;
           e.work.note = ev.target.value;
-          saveState();
+          saveStateDebounced();
         };
 
         // Quick Sheets
@@ -7381,16 +7440,20 @@
         };
         document.getElementById('input-search-query').oninput = (ev) => {
           searchQuery = ev.target.value;
-          renderSearch();
+          searchRenderLimit = 60;
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(renderSearch, 150);
         };
         document.getElementById('btn-search-reset').onclick = () => {
+          clearTimeout(searchDebounceTimer);
           searchQuery = '';
           searchFilter = 'all';
+          searchRenderLimit = 60;
           document.getElementById('input-search-query').value = '';
           renderSearch();
         };
-        document.getElementById('input-search-from').onchange = renderSearch;
-        document.getElementById('input-search-to').onchange = renderSearch;
+        document.getElementById('input-search-from').onchange = () => { searchRenderLimit = 60; renderSearch(); };
+        document.getElementById('input-search-to').onchange = () => { searchRenderLimit = 60; renderSearch(); };
 
         // Trends
         document.querySelectorAll('.trends-period-btn').forEach((btn) => {
@@ -7419,7 +7482,7 @@
         document.getElementById('input-export-to').onchange = renderExport;
         document.getElementById('input-doctor-notes').oninput = (ev) => {
           state.doctorNotes = ev.target.value;
-          saveState();
+          saveStateDebounced();
           const trimmed = state.doctorNotes.trim();
           document.getElementById('doc-printed-notes-box').classList.toggle('hidden', !trimmed);
           document.getElementById('doc-printed-notes-text').textContent = trimmed;
@@ -7452,13 +7515,13 @@
         // Settings, Layout Toggles & Notifications
         document.getElementById('setting-patient-name').oninput = (ev) => {
           state.settings.patientName = ev.target.value;
-          saveState();
+          saveStateDebounced();
           NativeBridge.syncReminders(state.settings);
           applyVisualPreferences();
         };
         document.getElementById('setting-doctor-name').oninput = (ev) => {
           state.settings.doctorName = ev.target.value;
-          saveState();
+          saveStateDebounced();
         };
         document.getElementById('btn-layout-simple').onclick = () => {
           state.settings.homeLayout = 'simple';
