@@ -958,9 +958,35 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border-strong);
       border-radius: 24px;
-      padding: 18px;
-      max-height: 89dvh;
+      padding: 0;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sheet-head {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
+    }
+    .sheet-body {
+      flex: 1;
       overflow-y: auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .sheet-foot {
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+      background-color: var(--bg-surface);
     }
     .modal-backdrop {
       position: fixed;
@@ -1174,49 +1200,57 @@
             </button>
           </div>
 
-          <!-- Clean 6-Button Quick Add Grid -->
-          <div class="stack-xs">
+          <!-- Ultra-Calm Quick Add (1 Primary + 4 Compact Pills) -->
+          <div id="calm-quick-add" class="stack-xs" style="gap: 8px;">
+            <button id="btn-quick-pain" type="button" class="pill active-lav" style="width: 100%; min-height: 48px; font-size: 14.5px; font-weight: 600; border-radius: 16px;">
+              + Log Migraine / Pain
+            </button>
+            <div class="chip-wrap" style="justify-content: center;">
+              <button id="btn-quick-med" type="button" class="pill">+ Medication</button>
+              <button id="btn-quick-incidents" type="button" class="pill">+ Bladder / Falls / PA</button>
+              <button id="btn-quick-work" type="button" class="pill">+ Off Work</button>
+              <button id="btn-quick-nap" type="button" class="pill">+ Rest / Nap</button>
+            </div>
+          </div>
+
+          <!-- Classic 6-Button Quick Add Grid (shown when Ultra-Calm Layout is toggled off) -->
+          <div id="classic-quick-add" class="hidden stack-xs">
             <div class="row-between" style="padding: 0 4px;">
               <span class="kicker muted">Quick Add</span>
               <span class="text-2xs muted">Fast 1-tap entry</span>
             </div>
             <div class="grid-3">
-              <button id="btn-quick-pain" type="button" class="quick-action-btn">
+              <button id="btn-classic-pain" type="button" class="quick-action-btn">
                 <span class="quick-icon" style="background-color: var(--accent-lav-soft); color: var(--accent-lav);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
                 </span>
                 <span>+ Migraine</span>
               </button>
-
-              <button id="btn-quick-med" type="button" class="quick-action-btn">
+              <button id="btn-classic-med" type="button" class="quick-action-btn">
                 <span class="quick-icon" style="background-color: var(--accent-teal-soft); color: var(--accent-teal);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
                 </span>
                 <span>+ Medication</span>
               </button>
-
-              <button id="btn-quick-incidents" type="button" class="quick-action-btn">
+              <button id="btn-classic-incidents" type="button" class="quick-action-btn">
                 <span class="quick-icon" style="background-color: var(--accent-rose-soft); color: var(--accent-rose);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                 </span>
                 <span>+ Bladder/Falls</span>
               </button>
-
               <button id="btn-quick-pa" type="button" class="quick-action-btn">
                 <span class="quick-icon" style="background-color: var(--accent-rose-soft); color: var(--accent-rose);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 </span>
                 <span>+ Panic (PA)</span>
               </button>
-
-              <button id="btn-quick-work" type="button" class="quick-action-btn">
+              <button id="btn-classic-work" type="button" class="quick-action-btn">
                 <span class="quick-icon" style="background-color: var(--accent-amber-soft); color: var(--accent-amber);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
                 </span>
                 <span>+ Off Work</span>
               </button>
-
-              <button id="btn-quick-nap" type="button" class="quick-action-btn">
+              <button id="btn-classic-nap" type="button" class="quick-action-btn">
                 <span class="quick-icon" style="background-color: var(--accent-amber-soft); color: var(--accent-amber);">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
                 </span>
@@ -1248,11 +1282,11 @@
             <div class="stack-xs" style="gap: 4px;">
               <h2 id="home-greeting-title" class="h2-serif">Daily Check-in</h2>
               <p id="home-greeting-sub" class="text-xs secondary">
-                Log sleep times, migraine symptoms, medications, work impact, and triggers in one quiet place.
+                A calm 5-step check-in — one topic at a time. Skip anything you don't need.
               </p>
             </div>
             <button id="btn-open-full-checkin" type="button" class="btn-primary">
-              <span id="btn-open-full-checkin-label">Full Daily Check-in</span>
+              <span id="btn-open-full-checkin-label">Start Guided Check-in</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </div>
@@ -1268,15 +1302,25 @@
 
         </div>
 
-        <!-- DEDICATED FULL CHECK-IN NAVIGATION BAR (Shown when in separate Check-in Screen) -->
-        <div id="checkin-nav-bar" class="hidden card card-tight row-between">
-          <button id="btn-checkin-back" type="button" class="pill" style="min-height: 34px; padding: 5px 12px;">
-            ← Back to Today
-          </button>
-          <div style="text-align: right;">
-            <div id="checkin-date-title" class="serif text-sm" style="font-weight: 600;">Today</div>
-            <div id="checkin-date-uk" class="text-2xs muted">21/12/2026</div>
+        <!-- DEDICATED GUIDED CHECK-IN NAVIGATION BAR -->
+        <div id="checkin-nav-bar" class="hidden card card-tight stack-xs">
+          <div class="row-between">
+            <button id="btn-checkin-back" type="button" class="pill" style="min-height: 32px; padding: 4px 11px;">
+              ← Today
+            </button>
+            <div id="guided-step-label" class="text-xs" style="font-weight: 600; color: var(--accent-teal);">Step 1 of 5 · Sleep</div>
+            <button id="btn-guided-toggle-all" type="button" class="pill" style="min-height: 32px; padding: 4px 10px;">
+              All 5
+            </button>
           </div>
+          <div class="meter-track" style="height: 4px;">
+            <div id="guided-progress-bar" class="meter-fill" style="width: 20%; background-color: var(--accent-teal);"></div>
+          </div>
+          <div class="row-between text-2xs muted">
+            <span id="checkin-date-title" style="font-weight: 600;">Today</span>
+            <span id="checkin-date-uk">24/12/2026</span>
+          </div>
+        </div>
         </div>
 
         <!-- =============================================================== -->
@@ -1659,6 +1703,12 @@
           </div>
         </div>
 
+          <div id="guided-step-footer" class="hidden grid-3" style="gap: 8px; position: sticky; bottom: 68px; z-index: 25; background-color: var(--bg-canvas); padding: 10px 0 6px; border-top: 1px solid var(--border-subtle);">
+            <button id="btn-guided-prev" type="button" class="btn-secondary" style="padding: 12px;">← Back</button>
+            <button id="btn-guided-skip" type="button" class="pill" style="min-height: 44px;">Skip</button>
+            <button id="btn-guided-next" type="button" class="btn-primary" style="padding: 12px;">Next →</button>
+          </div>
+
           <button id="btn-checkin-done" type="button" class="btn-primary hidden">
             Done — Return to Today
           </button>
@@ -1666,6 +1716,11 @@
 
       </section>
 
+      <!-- HISTORY SUB-NAV (Merges Search & Trends cleanly under 1 tab) -->
+      <div id="history-subnav" class="hidden grid-2 card card-tight" style="gap: 8px;">
+        <button id="btn-hist-search" type="button" class="pill active-teal">Calendar &amp; Search</button>
+        <button id="btn-hist-trends" type="button" class="pill">Trends &amp; Charts</button>
+      </div>
 
       <!-- ================================================================= -->
       <!-- SCREEN 2: SEARCH, CALENDAR HEATMAP & SYMPTOM COUNTS               -->
@@ -1812,6 +1867,11 @@
           <p id="sleep-insight-text" class="text-xs secondary" style="padding-top: 4px; border-top: 1px solid var(--border-subtle);"></p>
         </div>
 
+        <button id="btn-toggle-trends-details" type="button" class="btn-secondary" style="padding: 11px 14px; font-size: 13px;">
+          Show Detailed Breakdowns ▾
+        </button>
+
+        <div id="trends-details-wrap" class="stack-md">
         <!-- Associated Migraine Symptoms & Head Pain Locations -->
         <div class="card stack-sm">
           <div class="row-between">
@@ -1856,6 +1916,7 @@
             <span id="trigger-period-tag" class="text-2xs muted">Last 30 Days</span>
           </div>
           <div id="trends-trigger-bars" class="stack-sm"></div>
+        </div>
         </div>
 
         <button id="btn-trends-to-export" type="button" class="btn-primary">
@@ -2084,6 +2145,14 @@
           <div class="row-between">
             <span class="kicker" style="color: var(--accent-teal);">Interface &amp; Home Screen Layout</span>
             <span class="text-2xs muted">Customise simplicity</span>
+          </div>
+
+          <div class="raised card-tight row-between">
+            <div>
+              <div class="text-xs" style="font-weight: 600;">Ultra-Calm Guided Layout</div>
+              <div class="text-2xs muted">Streamlined Home, 5-step Check-in &amp; collapsed charts</div>
+            </div>
+            <button id="toggle-calm-layout" type="button" class="switch-btn"><span class="switch-knob"></span></button>
           </div>
 
           <div class="grid-2">
@@ -2421,20 +2490,16 @@
 
     </main>
 
-    <!-- Bottom Navigation -->
+    <!-- Bottom Navigation (4 Clean Tabs) -->
     <nav id="bottom-nav" class="bottom-nav no-print" aria-label="Main navigation">
-      <div class="grid-5">
+      <div class="grid-4">
         <button data-tab="today" type="button" class="nav-btn active">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
           <span>Today</span>
         </button>
-        <button data-tab="search" type="button" class="nav-btn">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span>Search</span>
-        </button>
-        <button data-tab="trends" type="button" class="nav-btn">
+        <button data-tab="history" type="button" class="nav-btn">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-          <span>Trends</span>
+          <span>History</span>
         </button>
         <button data-tab="export" type="button" class="nav-btn">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
@@ -2451,57 +2516,61 @@
     <!-- BOTTOM SHEET: QUICK MIGRAINE, LOCATION & ASSOCIATED SYMPTOMS        -->
     <!-- =================================================================== -->
     <div id="sheet-pain" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
+      <div class="sheet-panel">
+        <div class="sheet-head">
           <h3 id="sheet-pain-title" class="h3-serif">Log Migraine Episode</h3>
           <button id="btn-close-pain-sheet" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
 
-        <div class="grid-2">
-          <button id="btn-pain-mode-episode" type="button" class="pill active-lav">New Episode</button>
-          <button id="btn-pain-mode-summary" type="button" class="pill">Day Summary</button>
-        </div>
-
-        <div id="sheet-pain-time-row" class="grid-2">
-          <div class="stack-xs" style="gap: 4px;">
-            <label class="text-2xs muted" for="sheet-pain-start">Start Time</label>
-            <input id="sheet-pain-start" type="time" class="input-box" />
+        <div class="sheet-body">
+          <div class="grid-2">
+            <button id="btn-pain-mode-episode" type="button" class="pill active-lav">New Episode</button>
+            <button id="btn-pain-mode-summary" type="button" class="pill">Day Summary</button>
           </div>
-          <div class="stack-xs" style="gap: 4px;">
-            <label class="text-2xs muted" for="sheet-pain-end">End Time (optional)</label>
-            <input id="sheet-pain-end" type="time" class="input-box" />
+
+          <div id="sheet-pain-time-row" class="grid-2">
+            <div class="stack-xs" style="gap: 4px;">
+              <label class="text-2xs muted" for="sheet-pain-start">Start Time</label>
+              <input id="sheet-pain-start" type="time" class="input-box" />
+            </div>
+            <div class="stack-xs" style="gap: 4px;">
+              <label class="text-2xs muted" for="sheet-pain-end">End Time (optional)</label>
+              <input id="sheet-pain-end" type="time" class="input-box" />
+            </div>
           </div>
-        </div>
 
-        <div class="raised stack-sm" style="padding: 14px;">
-          <div class="row-between">
-            <span class="text-sm" style="font-weight: 600;">Migraine Intensity</span>
-            <span class="serif" style="font-size: 21px;"><strong id="sheet-val-migraine" style="color: var(--accent-lav);">0</strong> <span class="text-xs muted">/ 10</span></span>
+          <div class="raised stack-sm" style="padding: 14px;">
+            <div class="row-between">
+              <span class="text-sm" style="font-weight: 600;">Migraine Intensity</span>
+              <span class="serif" style="font-size: 21px;"><strong id="sheet-val-migraine" style="color: var(--accent-lav);">0</strong> <span class="text-xs muted">/ 10</span></span>
+            </div>
+            <input id="sheet-slider-migraine" type="range" min="0" max="10" value="0" class="solace-slider" style="--slider-color: var(--accent-lav);" />
+            <div class="row-between text-2xs muted">
+              <span>0 None / Silent</span><span>5 Moderate</span><span>10 Acute</span>
+            </div>
           </div>
-          <input id="sheet-slider-migraine" type="range" min="0" max="10" value="0" class="solace-slider" style="--slider-color: var(--accent-lav);" />
-          <div class="row-between text-2xs muted">
-            <span>0 None / Silent</span><span>5 Moderate</span><span>10 Acute</span>
+
+          <div class="stack-xs">
+            <div class="text-xs" style="font-weight: 600;">Pain location</div>
+            <div id="sheet-pain-locations" class="chip-wrap"></div>
           </div>
+
+          <div class="stack-xs">
+            <div class="text-xs" style="font-weight: 600;">Symptoms with migraine <span class="text-2xs muted" style="font-weight: 400;">(tap all present)</span></div>
+            <div id="sheet-pain-symptoms" class="chip-wrap"></div>
+          </div>
+
+          <div class="stack-xs">
+            <div class="text-xs muted">Duration so far</div>
+            <div id="sheet-pain-durations" class="grid-4"></div>
+          </div>
+
+          <input id="sheet-pain-note" type="text" class="input-box" placeholder="Optional note (e.g. Throbbing right eye, dizzy)" />
         </div>
 
-        <div class="stack-xs">
-          <div class="text-xs" style="font-weight: 600;">Pain location</div>
-          <div id="sheet-pain-locations" class="chip-wrap"></div>
+        <div class="sheet-foot">
+          <button id="btn-save-pain-sheet" type="button" class="btn-primary">Save Migraine Log</button>
         </div>
-
-        <div class="stack-xs">
-          <div class="text-xs" style="font-weight: 600;">Symptoms with migraine <span class="text-2xs muted" style="font-weight: 400;">(tap all present)</span></div>
-          <div id="sheet-pain-symptoms" class="chip-wrap"></div>
-        </div>
-
-        <div class="stack-xs">
-          <div class="text-xs muted">Duration so far</div>
-          <div id="sheet-pain-durations" class="grid-4"></div>
-        </div>
-
-        <input id="sheet-pain-note" type="text" class="input-box" placeholder="Optional note (e.g. Throbbing right eye, dizzy)" />
-
-        <button id="btn-save-pain-sheet" type="button" class="btn-primary">Save Migraine Log</button>
       </div>
     </div>
 
@@ -2509,32 +2578,36 @@
     <!-- BOTTOM SHEET: QUICK FALLS / BLADDER / BOWEL / PANIC ATTACKS (PAs)   -->
     <!-- =================================================================== -->
     <div id="sheet-incidents" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
-          <h3 class="h3-serif">Quick Log Bladder, Bowel, Falls &amp; PAs</h3>
+      <div class="sheet-panel">
+        <div class="sheet-head">
+          <h3 class="h3-serif">Bladder, Bowel, Falls &amp; PAs</h3>
           <button id="btn-close-incidents-sheet" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
 
-        <p class="text-xs secondary">Tap <strong>+</strong> to record an episode for <span id="sheet-incidents-date" style="font-weight: 600;">today</span>. Counts save immediately.</p>
+        <div class="sheet-body">
+          <p class="text-xs secondary">Tap <strong>+</strong> to record an episode for <span id="sheet-incidents-date" style="font-weight: 600;">today</span>. Counts save immediately.</p>
 
-        <div id="sheet-incidents-counters" class="stack-xs"></div>
+          <div id="sheet-incidents-counters" class="stack-xs"></div>
 
-        <div class="stack-xs" style="padding-top: 8px; border-top: 1px solid var(--border-subtle);">
-          <div class="text-xs" style="font-weight: 600;">Extra symptoms today</div>
-          <div id="sheet-incidents-custom-pills" class="chip-wrap"></div>
-        </div>
-
-        <div class="raised card-tight stack-xs">
-          <div class="text-2xs muted">Optional timestamped event note</div>
-          <div class="row" style="gap: 8px;">
-            <input id="sheet-incident-time" type="time" class="input-box" style="width: 112px; flex-shrink: 0;" />
-            <input id="sheet-incident-note" type="text" class="input-box" placeholder="e.g. Dizzy fall / PA at work" />
+          <div class="stack-xs" style="padding-top: 8px; border-top: 1px solid var(--border-subtle);">
+            <div class="text-xs" style="font-weight: 600;">Extra symptoms today</div>
+            <div id="sheet-incidents-custom-pills" class="chip-wrap"></div>
           </div>
-          <button id="btn-add-incident-note" type="button" class="btn-secondary" style="padding: 9px 12px; font-size: 12px;">+ Save Timestamped Note</button>
-          <div id="sheet-incident-log-list" class="stack-xs"></div>
+
+          <div class="raised card-tight stack-xs">
+            <div class="text-2xs muted">Optional timestamped event note</div>
+            <div class="row" style="gap: 8px;">
+              <input id="sheet-incident-time" type="time" class="input-box" style="width: 112px; flex-shrink: 0;" />
+              <input id="sheet-incident-note" type="text" class="input-box" placeholder="e.g. Dizzy fall / PA at work" />
+            </div>
+            <button id="btn-add-incident-note" type="button" class="btn-secondary" style="padding: 9px 12px; font-size: 12px;">+ Save Timestamped Note</button>
+            <div id="sheet-incident-log-list" class="stack-xs"></div>
+          </div>
         </div>
 
-        <button id="btn-done-incidents-sheet" type="button" class="btn-primary">Done</button>
+        <div class="sheet-foot">
+          <button id="btn-done-incidents-sheet" type="button" class="btn-primary">Done</button>
+        </div>
       </div>
     </div>
 
@@ -2542,32 +2615,36 @@
     <!-- BOTTOM SHEET: QUICK WORK & SICK LEAVE LOGGER                        -->
     <!-- =================================================================== -->
     <div id="sheet-work" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
+      <div class="sheet-panel">
+        <div class="sheet-head">
           <h3 class="h3-serif">Work &amp; Sick Leave</h3>
           <button id="btn-close-work-sheet" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
 
-        <div class="stack-xs">
-          <div class="text-xs muted">Attendance status for <span id="sheet-work-date">today</span></div>
-          <div id="sheet-work-status-pills" class="stack-xs"></div>
-        </div>
-
-        <div id="sheet-work-extra" class="hidden stack-md" style="padding-top: 6px; border-top: 1px solid var(--border-subtle);">
+        <div class="sheet-body">
           <div class="stack-xs">
-            <div class="text-xs" style="font-weight: 600;">Was this migraine-related?</div>
-            <div id="sheet-work-migraine-pills" class="chip-wrap"></div>
+            <div class="text-xs muted">Attendance status for <span id="sheet-work-date">today</span></div>
+            <div id="sheet-work-status-pills" class="stack-xs"></div>
           </div>
 
-          <div class="stack-xs">
-            <div class="text-xs" style="font-weight: 600;">Reason why <span class="text-2xs muted" style="font-weight: 400;">(choose any)</span></div>
-            <div id="sheet-work-reason-pills" class="chip-wrap"></div>
-          </div>
+          <div id="sheet-work-extra" class="hidden stack-md" style="padding-top: 6px; border-top: 1px solid var(--border-subtle);">
+            <div class="stack-xs">
+              <div class="text-xs" style="font-weight: 600;">Was this migraine-related?</div>
+              <div id="sheet-work-migraine-pills" class="chip-wrap"></div>
+            </div>
 
-          <input id="sheet-work-note" type="text" class="input-box" placeholder="Optional note (e.g. Off sick full shift — severe migraine &amp; nausea)" />
+            <div class="stack-xs">
+              <div class="text-xs" style="font-weight: 600;">Reason why <span class="text-2xs muted" style="font-weight: 400;">(choose any)</span></div>
+              <div id="sheet-work-reason-pills" class="chip-wrap"></div>
+            </div>
+
+            <input id="sheet-work-note" type="text" class="input-box" placeholder="Optional note (e.g. Off sick full shift — severe migraine &amp; nausea)" />
+          </div>
         </div>
 
-        <button id="btn-save-work-sheet" type="button" class="btn-primary">Save Work Status</button>
+        <div class="sheet-foot">
+          <button id="btn-save-work-sheet" type="button" class="btn-primary">Done — Save Work Status</button>
+        </div>
       </div>
     </div>
 
@@ -2575,33 +2652,37 @@
     <!-- BOTTOM SHEET: QUICK NAP / DARK-ROOM REST LOGGER                     -->
     <!-- =================================================================== -->
     <div id="sheet-nap" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
+      <div class="sheet-panel">
+        <div class="sheet-head">
           <h3 class="h3-serif">Log Afternoon Rest / Nap</h3>
           <button id="btn-close-nap-sheet" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
 
-        <div class="stack-xs">
-          <div class="text-xs muted">Duration (tap preset or adjust)</div>
-          <div id="nap-duration-presets" class="grid-4"></div>
+        <div class="sheet-body">
+          <div class="stack-xs">
+            <div class="text-xs muted">Duration (tap preset or adjust)</div>
+            <div id="nap-duration-presets" class="grid-4"></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="stack-xs" style="gap: 4px;">
+              <label class="text-2xs muted" for="sheet-nap-time">Start time</label>
+              <input id="sheet-nap-time" type="time" value="14:30" class="input-box" />
+            </div>
+            <div class="stack-xs" style="gap: 4px;">
+              <label class="text-2xs muted" for="sheet-nap-mins">Minutes</label>
+              <input id="sheet-nap-mins" type="number" min="5" max="240" step="5" value="35" class="input-box" />
+            </div>
+          </div>
+
+          <input id="sheet-nap-note" type="text" class="input-box" placeholder="Optional note (e.g. Eyes closed in dark room)" />
+
+          <div id="sheet-nap-existing" class="stack-xs"></div>
         </div>
 
-        <div class="grid-2">
-          <div class="stack-xs" style="gap: 4px;">
-            <label class="text-2xs muted" for="sheet-nap-time">Start time</label>
-            <input id="sheet-nap-time" type="time" value="14:30" class="input-box" />
-          </div>
-          <div class="stack-xs" style="gap: 4px;">
-            <label class="text-2xs muted" for="sheet-nap-mins">Minutes</label>
-            <input id="sheet-nap-mins" type="number" min="5" max="240" step="5" value="35" class="input-box" />
-          </div>
+        <div class="sheet-foot">
+          <button id="btn-save-nap-sheet" type="button" class="btn-primary">Save Rest Period</button>
         </div>
-
-        <input id="sheet-nap-note" type="text" class="input-box" placeholder="Optional note (e.g. Eyes closed in dark room)" />
-
-        <div id="sheet-nap-existing" class="stack-xs"></div>
-
-        <button id="btn-save-nap-sheet" type="button" class="btn-primary">Save Rest Period</button>
       </div>
     </div>
 
@@ -2609,44 +2690,48 @@
     <!-- BOTTOM SHEET: ADD / CUSTOM MEDICATION                               -->
     <!-- =================================================================== -->
     <div id="sheet-med" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
+      <div class="sheet-panel">
+        <div class="sheet-head">
           <h3 class="h3-serif">Log Acute Medication</h3>
           <button id="btn-close-med-sheet" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
 
-        <div class="stack-xs">
-          <div class="text-xs muted">Common UK treatments</div>
-          <div id="sheet-med-quick-chips" class="chip-wrap"></div>
-        </div>
-
-        <div class="stack-xs" style="gap: 4px;">
-          <label class="text-2xs muted" for="sheet-med-name">Medication &amp; dose</label>
-          <input id="sheet-med-name" type="text" class="input-box" placeholder="e.g. Sumatriptan 50mg" />
-        </div>
-
-        <div class="grid-2">
-          <div class="stack-xs" style="gap: 4px;">
-            <label class="text-2xs muted" for="sheet-med-time">Time taken</label>
-            <input id="sheet-med-time" type="time" class="input-box" />
+        <div class="sheet-body">
+          <div class="stack-xs">
+            <div class="text-xs muted">Common UK treatments</div>
+            <div id="sheet-med-quick-chips" class="chip-wrap"></div>
           </div>
+
           <div class="stack-xs" style="gap: 4px;">
-            <label class="text-2xs muted" for="sheet-med-mins">Time to relief (mins)</label>
-            <input id="sheet-med-mins" type="number" min="5" max="240" step="5" value="45" class="input-box" />
+            <label class="text-2xs muted" for="sheet-med-name">Medication &amp; dose</label>
+            <input id="sheet-med-name" type="text" class="input-box" placeholder="e.g. Sumatriptan 50mg" />
+          </div>
+
+          <div class="grid-2">
+            <div class="stack-xs" style="gap: 4px;">
+              <label class="text-2xs muted" for="sheet-med-time">Time taken</label>
+              <input id="sheet-med-time" type="time" class="input-box" />
+            </div>
+            <div class="stack-xs" style="gap: 4px;">
+              <label class="text-2xs muted" for="sheet-med-mins">Time to relief (mins)</label>
+              <input id="sheet-med-mins" type="number" min="5" max="240" step="5" value="45" class="input-box" />
+            </div>
+          </div>
+
+          <div class="stack-xs">
+            <div class="text-xs muted">Formulation</div>
+            <div id="sheet-med-form-pills" class="chip-wrap"></div>
+          </div>
+
+          <div class="stack-xs">
+            <div class="text-xs muted">Relief response (can update later)</div>
+            <div id="sheet-med-relief-pills" class="chip-wrap"></div>
           </div>
         </div>
 
-        <div class="stack-xs">
-          <div class="text-xs muted">Formulation</div>
-          <div id="sheet-med-form-pills" class="chip-wrap"></div>
+        <div class="sheet-foot">
+          <button id="btn-save-med-sheet" type="button" class="btn-primary">Save Medication Dose</button>
         </div>
-
-        <div class="stack-xs">
-          <div class="text-xs muted">Relief response (can update later)</div>
-          <div id="sheet-med-relief-pills" class="chip-wrap"></div>
-        </div>
-
-        <button id="btn-save-med-sheet" type="button" class="btn-primary">Save Medication Dose</button>
       </div>
     </div>
 
@@ -2654,27 +2739,29 @@
     <!-- BOTTOM SHEET: PASTE / IMPORT BACKUP (ZERO-LOSS UPGRADE TRANSFER)    -->
     <!-- =================================================================== -->
     <div id="sheet-paste-backup" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
+      <div class="sheet-panel">
+        <div class="sheet-head">
           <h3 class="h3-serif">Transfer Existing Logs</h3>
           <button id="btn-close-paste-sheet" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
-        <div class="raised card-tight stack-xs" style="gap: 4px;">
-          <div class="text-xs" style="font-weight: 600; color: var(--accent-teal);">Quick 2-Step Upgrade Transfer</div>
-          <p class="text-2xs secondary">
-            1. Open your previous Solace app → <strong>Settings → Copy Backup Code</strong>.<br/>
-            2. Return here and tap <strong>Paste Clipboard</strong> (or choose a saved <code>.json</code> / <code>.solace</code> backup file below).
-          </p>
+        <div class="sheet-body">
+          <div class="raised card-tight stack-xs" style="gap: 4px;">
+            <div class="text-xs" style="font-weight: 600; color: var(--accent-teal);">Quick 2-Step Upgrade Transfer</div>
+            <p class="text-2xs secondary">
+              1. Open your previous Solace app → <strong>Settings → Copy Backup Code</strong>.<br/>
+              2. Return here and tap <strong>Paste Clipboard</strong> (or choose a saved <code>.json</code> / <code>.solace</code> backup file below).
+            </p>
+          </div>
+          <textarea id="input-paste-backup" rows="4" class="input-box" style="font-family: monospace; font-size: 12px; resize: none;" placeholder="Paste SOLACE_BACKUP:... code or JSON here"></textarea>
+          <label class="btn-secondary" style="cursor: pointer; padding: 11px;">
+            <span>Or Choose Backup File (.json / .solace)</span>
+            <input id="input-restore-backup-sheet" type="file" accept=".json,.solace,application/json,text/plain" class="hidden" />
+          </label>
         </div>
-        <textarea id="input-paste-backup" rows="4" class="input-box" style="font-family: monospace; font-size: 11px; resize: none;" placeholder="Paste SOLACE_BACKUP:... code or JSON here"></textarea>
-        <div class="grid-2">
+        <div class="sheet-foot grid-2">
           <button id="btn-clipboard-read" type="button" class="btn-secondary" style="padding: 12px;">Paste Clipboard</button>
           <button id="btn-run-paste-import" type="button" class="btn-primary" style="padding: 12px;">Continue</button>
         </div>
-        <label class="btn-secondary" style="cursor: pointer; padding: 11px;">
-          <span>Or Choose Backup File (.json / .solace)</span>
-          <input id="input-restore-backup-sheet" type="file" accept=".json,.solace,application/json,text/plain" class="hidden" />
-        </label>
       </div>
     </div>
 
@@ -2682,19 +2769,21 @@
     <!-- BOTTOM SHEET: IMPORT STRATEGY (MERGE vs REPLACE)                    -->
     <!-- =================================================================== -->
     <div id="sheet-import-confirm" class="sheet-backdrop hidden no-print">
-      <div class="sheet-panel stack-md">
-        <div class="row-between">
+      <div class="sheet-panel">
+        <div class="sheet-head">
           <h3 class="h3-serif">Restore Solace Vault</h3>
           <button id="btn-close-import-confirm" type="button" class="btn-ghost" style="padding: 4px 8px;">✕</button>
         </div>
-        <div class="raised card-tight stack-xs" style="gap: 4px;">
-          <div id="import-preview-title" class="text-sm" style="font-weight: 600;">Ready to import</div>
-          <div id="import-preview-meta" class="text-xs secondary"></div>
+        <div class="sheet-body">
+          <div class="raised card-tight stack-xs" style="gap: 4px;">
+            <div id="import-preview-title" class="text-sm" style="font-weight: 600;">Ready to import</div>
+            <div id="import-preview-meta" class="text-xs secondary"></div>
+          </div>
+          <p class="text-xs secondary">
+            <strong>Merge</strong> keeps any real logs already entered on this phone while adding all imported days. <strong>Replace All</strong> switches completely to the backup.
+          </p>
         </div>
-        <p class="text-xs secondary">
-          <strong>Merge</strong> keeps any real logs already entered on this phone while adding all imported days. <strong>Replace All</strong> switches completely to the backup.
-        </p>
-        <div class="stack-xs">
+        <div class="sheet-foot stack-xs">
           <button id="btn-import-merge" type="button" class="btn-primary">Merge with Existing Data (Recommended)</button>
           <button id="btn-import-replace" type="button" class="btn-secondary">Replace All Local Data</button>
         </div>
@@ -2800,7 +2889,7 @@
       ------------------------------------------------------------------- */
       const STORAGE_KEY = 'solace_clinical_vault_v3';
       const LEGACY_STORAGE_KEY = 'solace_emily_uk_clinical_v2';
-      const APP_VERSION = '3.3.1';
+      const APP_VERSION = '0.2.0';
       const SCHEMA_VERSION = 3;
       const TRANSFER_PREFIX = 'SOLACE_BACKUP:';
 
@@ -3272,6 +3361,7 @@
           patientName: '',
           doctorName: '',
           homeLayout: 'simple', // 'simple' | 'inline'
+          calmLayout: true, // Ultra-Calm + Guided 5-step Check-in
           showWeekStrip: false,
           showWatchBannerOnHome: false,
           showSensoryBar: false,
@@ -3687,6 +3777,17 @@
 
       let state = loadState();
       let activeTab = 'today';
+      let historySubTab = 'search'; // 'search' | 'trends'
+      let trendsDetailsExpanded = false;
+      const GUIDED_STEPS = [
+        { id: 'sleep', label: 'Sleep & Watch' },
+        { id: 'head', label: 'Head & Migraine' },
+        { id: 'meds', label: 'Medications' },
+        { id: 'neuro', label: 'Neuro & Incidents' },
+        { id: 'work', label: 'Work & Triggers' },
+      ];
+      let guidedStepIdx = 0;
+      let guidedShowAll = false;
       let inCheckinView = false;
       let selectedDate = TODAY_KEY;
       let openAccordions = { sleep: true, head: false, meds: false, neuro: false, work: false };
@@ -4127,16 +4228,26 @@
          7. NAVIGATION & NOTIFICATION DEEP LINKS
       ------------------------------------------------------------------- */
       function switchTab(tab) {
+        if (tab === 'search') { historySubTab = 'search'; tab = 'history'; }
+        if (tab === 'trends') { historySubTab = 'trends'; tab = 'history'; }
         if (tab !== 'today') inCheckinView = false;
         activeTab = tab;
-        ['today', 'search', 'trends', 'export', 'settings'].forEach((id) => {
-          document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab);
-        });
+
+        document.getElementById('view-today').classList.toggle('hidden', tab !== 'today');
+        document.getElementById('history-subnav').classList.toggle('hidden', tab !== 'history');
+        document.getElementById('view-search').classList.toggle('hidden', !(tab === 'history' && historySubTab === 'search'));
+        document.getElementById('view-trends').classList.toggle('hidden', !(tab === 'history' && historySubTab === 'trends'));
+        document.getElementById('view-export').classList.toggle('hidden', tab !== 'export');
+        document.getElementById('view-settings').classList.toggle('hidden', tab !== 'settings');
+
+        if (tab === 'history') {
+          document.getElementById('btn-hist-search').classList.toggle('active-teal', historySubTab === 'search');
+          document.getElementById('btn-hist-trends').classList.toggle('active-teal', historySubTab === 'trends');
+        }
 
         const subtitles = {
-          today: inCheckinView ? `Full Check-in · ${formatUKDate(selectedDate)}` : 'Today · Simple Home',
-          search: 'Search · Calendar & Counts',
-          trends: 'Trends · Patterns & Safety',
+          today: inCheckinView ? `Check-in · ${formatUKDate(selectedDate)}` : 'Today',
+          history: historySubTab === 'search' ? 'History · Calendar & Search' : 'History · Trends & Charts',
           export: 'Doctor · UK Clinical Summary',
           settings: 'Profile, Layout, Watch & Vault',
         };
@@ -4147,8 +4258,10 @@
         });
 
         if (tab === 'today') renderTodayScreen();
-        if (tab === 'search') renderSearch();
-        if (tab === 'trends') renderTrends();
+        if (tab === 'history') {
+          if (historySubTab === 'search') renderSearch();
+          else renderTrends();
+        }
         if (tab === 'export') renderExport();
         if (tab === 'settings') renderSettings();
         window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? 'auto' : 'smooth' });
@@ -4157,10 +4270,14 @@
       function openCheckinView(sectionKey = null) {
         inCheckinView = true;
         if (sectionKey) {
+          const idx = GUIDED_STEPS.findIndex((s) => s.id === sectionKey);
+          guidedStepIdx = idx >= 0 ? idx : 0;
           Object.keys(openAccordions).forEach((k) => { openAccordions[k] = (k === sectionKey); });
+        } else {
+          guidedStepIdx = 0;
         }
         switchTab('today');
-        if (sectionKey) {
+        if (sectionKey && (state.settings.calmLayout === false || guidedShowAll)) {
           const el = document.getElementById(`acc-${sectionKey}`);
           if (el) setTimeout(() => el.scrollIntoView({ behavior: state.settings.reduceMotion ? 'auto' : 'smooth', block: 'start' }), 60);
         }
@@ -4440,12 +4557,30 @@
         document.getElementById('btn-jump-today').classList.toggle('hidden', selectedDate === TODAY_KEY);
 
         // Toggle Simple Home vs Dedicated Check-in vs All-in-One Inline
+        const isCalmMode = s.calmLayout !== false;
         const showCheckinOnly = isSimpleMode && inCheckinView;
+        const isGuidedStepMode = showCheckinOnly && isCalmMode && !guidedShowAll;
+
+        document.getElementById('calm-quick-add').classList.toggle('hidden', !isCalmMode);
+        document.getElementById('classic-quick-add').classList.toggle('hidden', isCalmMode);
         document.getElementById('simple-home-shell').classList.toggle('hidden', showCheckinOnly);
         document.getElementById('checkin-nav-bar').classList.toggle('hidden', !showCheckinOnly);
-        document.getElementById('btn-checkin-done').classList.toggle('hidden', !showCheckinOnly);
+        document.getElementById('btn-checkin-done').classList.toggle('hidden', !showCheckinOnly || isGuidedStepMode);
+        document.getElementById('guided-step-footer').classList.toggle('hidden', !isGuidedStepMode);
         document.getElementById('daily-checkin-sections').classList.toggle('hidden', isSimpleMode && !inCheckinView);
         document.getElementById('simple-home-cta-card').classList.toggle('hidden', !isSimpleMode);
+
+        if (showCheckinOnly) {
+          const step = GUIDED_STEPS[guidedStepIdx] || GUIDED_STEPS[0];
+          const pct = Math.round(((guidedStepIdx + 1) / GUIDED_STEPS.length) * 100);
+          document.getElementById('guided-step-label').textContent = isGuidedStepMode
+            ? `Step ${guidedStepIdx + 1} of ${GUIDED_STEPS.length} · ${step.label}`
+            : 'All 5 Check-in Sections';
+          document.getElementById('guided-progress-bar').style.width = isGuidedStepMode ? `${pct}%` : '100%';
+          document.getElementById('btn-guided-toggle-all').textContent = isGuidedStepMode ? 'All 5' : 'Guided';
+          document.getElementById('btn-guided-prev').disabled = guidedStepIdx === 0;
+          document.getElementById('btn-guided-next').textContent = guidedStepIdx === GUIDED_STEPS.length - 1 ? 'Finish & Save ✓' : 'Next →';
+        }
         document.getElementById('simple-today-summary-wrap').classList.toggle('hidden', !isSimpleMode);
 
         // Individual Home Screen Layout Toggles from Settings
@@ -4562,12 +4697,27 @@
           if (wSleepBtn) wSleepBtn.textContent = 'Watch Sync Info';
         }
 
-        // Accordion open states
+        // Accordion open states (or single active step in Guided mode)
+        const activeStepId = GUIDED_STEPS[guidedStepIdx]?.id || 'sleep';
+        const stepTitleRow = document.getElementById('btn-expand-toggle-all')?.parentElement;
+        if (stepTitleRow) stepTitleRow.classList.toggle('hidden', isGuidedStepMode);
+
         ['sleep', 'head', 'meds', 'neuro', 'work'].forEach((k) => {
           const box = document.getElementById(`acc-${k}`);
+          const head = box.querySelector('.section-acc-head');
           const body = box.querySelector('.section-acc-body');
-          box.classList.toggle('open', Boolean(openAccordions[k]));
-          body.classList.toggle('hidden', !openAccordions[k]);
+          if (isGuidedStepMode) {
+            const isActive = k === activeStepId;
+            box.classList.toggle('hidden', !isActive);
+            if (head) head.classList.add('hidden');
+            box.classList.toggle('open', isActive);
+            body.classList.toggle('hidden', !isActive);
+          } else {
+            box.classList.remove('hidden');
+            if (head) head.classList.remove('hidden');
+            box.classList.toggle('open', Boolean(openAccordions[k]));
+            body.classList.toggle('hidden', !openAccordions[k]);
+          }
         });
         const allOpen = Object.values(openAccordions).every(Boolean);
         document.getElementById('btn-expand-toggle-all').textContent = allOpen ? 'Collapse all' : 'Expand all';
@@ -5791,6 +5941,12 @@
          12. SCREEN 3: TRENDS RENDERER
       ------------------------------------------------------------------- */
       function renderTrends() {
+        const isCalm = state.settings.calmLayout !== false;
+        const showDetails = !isCalm || trendsDetailsExpanded;
+        document.getElementById('btn-toggle-trends-details').classList.toggle('hidden', !isCalm);
+        document.getElementById('btn-toggle-trends-details').textContent = showDetails ? 'Hide Detailed Breakdowns ▴' : 'Show Detailed Breakdowns ▾';
+        document.getElementById('trends-details-wrap').classList.toggle('hidden', !showDetails);
+
         document.querySelectorAll('.trends-period-btn').forEach((btn) => {
           const active = btn.dataset.tperiod === trendsPeriod;
           btn.classList.toggle('active-teal', active);
@@ -6328,6 +6484,7 @@
 
         // Layout & interface toggles (ARIA switch-safe)
         const layout = s.homeLayout || 'simple';
+        setSwitchState('toggle-calm-layout', s.calmLayout !== false);
         document.getElementById('btn-layout-simple').className = `pill ${layout === 'simple' ? 'active-teal' : ''}`;
         document.getElementById('btn-layout-inline').className = `pill ${layout === 'inline' ? 'active-teal' : ''}`;
         setSwitchState('toggle-show-weekstrip', s.showWeekStrip);
@@ -6759,12 +6916,56 @@
           });
         };
 
-        // Full Daily Check-in Navigation (Simple Home Mode)
+        // Full / Guided Daily Check-in Navigation
         document.getElementById('btn-open-full-checkin').onclick = () => openCheckinView(null);
         document.getElementById('btn-checkin-back').onclick = closeCheckinView;
         document.getElementById('btn-checkin-done').onclick = () => {
           showToast('Check-in saved on device', 'teal');
           closeCheckinView();
+        };
+        document.getElementById('btn-guided-toggle-all').onclick = () => {
+          guidedShowAll = !guidedShowAll;
+          renderTodayScreen();
+        };
+        document.getElementById('btn-guided-prev').onclick = () => {
+          if (guidedStepIdx > 0) {
+            guidedStepIdx--;
+            renderTodayScreen();
+            window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? 'auto' : 'smooth' });
+          }
+        };
+        document.getElementById('btn-guided-skip').onclick = () => {
+          if (guidedStepIdx < GUIDED_STEPS.length - 1) {
+            guidedStepIdx++;
+            renderTodayScreen();
+            window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? 'auto' : 'smooth' });
+          } else {
+            showToast('Check-in saved on device', 'teal');
+            closeCheckinView();
+          }
+        };
+        document.getElementById('btn-guided-next').onclick = () => {
+          if (guidedStepIdx < GUIDED_STEPS.length - 1) {
+            guidedStepIdx++;
+            renderTodayScreen();
+            window.scrollTo({ top: 0, behavior: state.settings.reduceMotion ? 'auto' : 'smooth' });
+          } else {
+            showToast('Check-in saved on device', 'teal');
+            closeCheckinView();
+          }
+        };
+        document.getElementById('btn-hist-search').onclick = () => switchTab('search');
+        document.getElementById('btn-hist-trends').onclick = () => switchTab('trends');
+        document.getElementById('btn-toggle-trends-details').onclick = () => {
+          trendsDetailsExpanded = !trendsDetailsExpanded;
+          renderTrends();
+        };
+        document.getElementById('toggle-calm-layout').onclick = () => {
+          state.settings.calmLayout = !(state.settings.calmLayout !== false);
+          saveState();
+          renderSettings();
+          if (activeTab === 'today') renderTodayScreen();
+          showToast(state.settings.calmLayout ? 'Ultra-Calm Guided layout enabled' : 'Classic layout enabled', 'teal');
         };
         document.getElementById('btn-sync-watch-sleep').onclick = () => triggerWatchSyncFlow(false);
 
@@ -6793,13 +6994,18 @@
           renderSettings();
         };
 
-        // Quick Log Dock
+        // Quick Log Dock (Ultra-Calm + Classic fallback)
         document.getElementById('btn-quick-pain').onclick = openPainSheet;
         document.getElementById('btn-quick-med').onclick = openMedSheet;
         document.getElementById('btn-quick-incidents').onclick = () => openIncidentsSheet(null);
-        document.getElementById('btn-quick-pa').onclick = () => openIncidentsSheet('panic');
         document.getElementById('btn-quick-work').onclick = openWorkSheet;
         document.getElementById('btn-quick-nap').onclick = openNapSheet;
+        document.getElementById('btn-classic-pain').onclick = openPainSheet;
+        document.getElementById('btn-classic-med').onclick = openMedSheet;
+        document.getElementById('btn-classic-incidents').onclick = () => openIncidentsSheet(null);
+        document.getElementById('btn-quick-pa').onclick = () => openIncidentsSheet('panic');
+        document.getElementById('btn-classic-work').onclick = openWorkSheet;
+        document.getElementById('btn-classic-nap').onclick = openNapSheet;
 
         // Accordion Toggles
         document.querySelectorAll('[data-acc-toggle]').forEach((btn) => {
